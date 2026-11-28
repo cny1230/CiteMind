@@ -1,13 +1,10 @@
 package com.citemind.rag.auth;
 
-import com.citemind.rag.common.security.AuthenticatedUser;
-import com.citemind.rag.common.security.UserContext;
 import com.citemind.rag.common.enums.SystemRole;
-import com.citemind.rag.common.enums.UserStatus;
-import com.citemind.rag.common.exception.BusinessException;
 import com.citemind.rag.common.exception.ForbiddenException;
 import com.citemind.rag.common.exception.UnauthorizedException;
-import com.citemind.rag.user.service.UserQueryService;
+import com.citemind.rag.common.security.AuthenticatedUser;
+import com.citemind.rag.common.security.UserContext;
 import org.springframework.stereotype.Service;
 
 /**
@@ -17,10 +14,24 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class CurrentUserService {
-    // ─────────────────────────────────────────────────────────────────────────────
-    // 【骨架占位】本类属于功能模块实现类，业务逻辑已全部剥离，仅保留类名作为架构占位。
-    // 类的原有职责见上方 Javadoc；字段、方法与实现细节请依据 docs/ 需求与接口文档重新实现。
-    // ─────────────────────────────────────────────────────────────────────────────
+
+    /** 取当前用户：读 UserContext ThreadLocal 并转为业务层 CurrentUser；未认证返回 null（可选登录场景） */
+    public CurrentUser get() {
+        // TODO(你)：按上方注释实现
+        throw new UnsupportedOperationException("待实现：CurrentUserService.get");
+    }
+
+    /** 要求已登录：get() 为 null 抛 UnauthorizedException → 401；受保护 Service 的第一行调它 */
+    public CurrentUser require() {
+        // TODO(你)：按上方注释实现
+        throw new UnsupportedOperationException("待实现：CurrentUserService.require");
+    }
+
+    /** 要求管理员：require() 后校验 systemRole == ADMIN，否则抛 ForbiddenException → 403（管理员用户管理用） */
+    public CurrentUser requireAdmin() {
+        // TODO(你)：按上方注释实现
+        throw new UnsupportedOperationException("待实现：CurrentUserService.requireAdmin");
+    }
 
     // ─────────────────────────────────────────────────────────────────────────────
     // 【数据契约保留】以下嵌套 record/enum 是该模块对外的数据结构（接口契约的一部分），
